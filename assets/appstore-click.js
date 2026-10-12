@@ -14,6 +14,12 @@
     referrer host (may be visual-schedule.app for internal navigation). No
     query strings, no full URLs, nothing personal.
 
+  - Second signal, "crosslink-click": one per click on a link to one of our
+    other sites. Such a link carries data-out (first-then | token-board |
+    kidstimer) and data-td-position. Payload { page, position, target, source,
+    path, referrer }. It never changes "appstore-click": App Store links have
+    no data-out, and a data-out link is never an App Store link.
+
   - Pageviews are still sent by the separate Web SDK tag in <head>; this file
     does not touch them.
   - This site has no Umami; "position" is read from the data-td-position
@@ -29,6 +35,7 @@
 (function () {
   var APP_ID = 'EF659EF7-F3C4-46A8-A840-161956870590';
   var SDK_URL = 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk@2.0.4/dist/telemetrydeck.js';
+  var CROSSLINK_TARGETS = { 'first-then': 1, 'token-board': 1, 'kidstimer': 1 };
   var td = null;
 
   function pageSlug() {
@@ -95,6 +102,22 @@
   document.addEventListener('click', function (ev) {
     var target = ev.target;
     if (!target || !target.closest || !td) return;
+    var cross = target.closest('a[data-out]');
+    if (cross) {
+      var out = cross.getAttribute('data-out');
+      if (!CROSSLINK_TARGETS[out]) return;
+      try {
+        td.signal('crosslink-click', {
+          page: pageSlug(),
+          position: cross.getAttribute('data-td-position') || 'other',
+          target: out,
+          source: source(),
+          path: location.pathname,
+          referrer: referrerHost() || 'none'
+        }).catch(function () {});
+      } catch (e) {}
+      return;
+    }
     var link = target.closest('a[href*="id1508150689"]');
     if (!link) return;
     var position = link.getAttribute('data-umami-event-position') ||

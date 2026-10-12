@@ -42,6 +42,10 @@ Website: https://visual-schedule.app/
 
 - [Best Visual Schedule Apps for Kids with ADHD or Autism](https://visual-schedule.app/best-visual-schedule-apps.html): honest comparison of Visual Schedule, Choiceworks, First Then Visual Schedule, Tiimo, Brili, Goally and Routinery (ads, sound options, pricing, parental gate, Android support)
 
+## Related tools by the same maker
+
+- [First Then Board](https://first-then.app/): a free web First-Then board by the same maker; runs in the browser, no account, printable.
+
 ## Contact & legal
 
 - Support: AppsForParents@gmail.com
