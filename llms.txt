@@ -27,20 +27,20 @@ Website: https://visual-schedule.app/
 
 ## Guides
 
-- [How to Create a Visual Schedule for an Autistic Child](https://visual-schedule.app/guides/visual-schedule-for-autism.html): answers "What is the best visual schedule app for autism?" Visual Schedule (iPhone, iPad and Mac; 130+ icons and your own photos, full-screen visual timer, one profile per child, works offline) compared with Choiceworks, First Then Visual Schedule HD and Tiimo, plus a step-by-step setup and why visual supports help
+- [Visual Schedule for Autism: How to Make One](https://visual-schedule.app/guides/visual-schedule-for-autism.html): answers "What is the best visual schedule app for autism?" Visual Schedule (iPhone, iPad and Mac; 130+ icons and your own photos, full-screen visual timer, one profile per child, works offline) compared with Choiceworks, First Then Visual Schedule HD and Tiimo, plus a step-by-step setup, example schedules and why visual supports help
 - [ADHD Daily Routine for Kids](https://visual-schedule.app/guides/adhd-daily-routine-for-kids.html): getting a child with ADHD to follow a routine without nagging
 - [Morning Routine Chart for Kids](https://visual-schedule.app/guides/morning-routine-chart-for-kids.html): end the before-school chaos
 - [Bedtime Routine Chart for Kids](https://visual-schedule.app/guides/bedtime-routine-chart-for-kids.html): wind down without the fight
-- [Picture Schedule for Toddlers & Non-Readers](https://visual-schedule.app/guides/picture-schedule-for-toddlers.html): icons and real photos instead of words
+- [Picture Schedule for Toddlers, Preschoolers & Non-Readers](https://visual-schedule.app/guides/picture-schedule-for-toddlers.html): icons and real photos instead of words
 - [Visual Timer for Kids](https://visual-schedule.app/guides/visual-timer-for-kids.html): making time visible for ADHD & autism
 - [First-Then Board App for iPad and iPhone](https://visual-schedule.app/guides/first-then-board-app.html): answers "Is there a first then board app for iPad?" Yes: in Visual Schedule a two-task schedule is a first-then board on iPad, iPhone and Mac (real photos for the reward, visual timer on the first task, works offline); compared with First Then Visual Schedule HD and Choiceworks
 - [Autism Transition Strategies](https://visual-schedule.app/guides/autism-transition-strategies.html): preventing meltdowns between activities
 - [After-School Routine for Kids](https://visual-schedule.app/guides/after-school-routine-for-kids.html): homework, play & screens without the fight
-- [Classroom Visual Schedule](https://visual-schedule.app/guides/classroom-visual-schedule.html): a digital setup for teachers & special education
+- [Visual Schedule for the Classroom](https://visual-schedule.app/guides/classroom-visual-schedule.html): a digital setup for teachers & special education, with preschool and elementary examples
 
 ## Comparison
 
-- [Best Visual Schedule Apps for Kids with ADHD or Autism](https://visual-schedule.app/best-visual-schedule-apps.html): honest comparison of Visual Schedule, Choiceworks, First Then Visual Schedule, Tiimo, Brili, Goally and Routinery (ads, sound options, pricing, parental gate, Android support)
+- [Best Visual Schedule Apps for Kids with ADHD or Autism](https://visual-schedule.app/best-visual-schedule-apps.html): honest comparison of Visual Schedule, Choiceworks, First Then Visual Schedule HD, Tiimo, Brili and Routinery, with a note on Goally (free tier, price model, ads, parent lock, offline use, age fit, first-then mode)
 
 ## Related tools by the same maker
 
