@@ -20,10 +20,19 @@
     path, referrer }. It never changes "appstore-click": App Store links have
     no data-out, and a data-out link is never an App Store link.
 
+  - Third signal, "section-view" (added 2026-11-29): only on a page whose
+    <body> has data-td-sections (the home page). One signal per section per
+    page load, when a part of the section is inside the top 60% of the window.
+    Payload { page, section, source, path, referrer }; section is the id of
+    the <section> in <main>. It goes through the same SDK instance as
+    "appstore-click", so both carry the same per-page-load user and can be
+    joined in a funnel. Sections the visitor jumps over are not counted.
+
   - Pageviews are still sent by the separate Web SDK tag in <head>; this file
     does not touch them.
   - This site has no Umami; "position" is read from the data-td-position
-    attribute on each own App Store link (nav, hero, cta, footer, guide-cta…).
+    attribute on each own App Store link (nav, hero, cta, footer, guide-cta…;
+    new home page: nav, hero, features, pricing, final-cta).
     data-umami-event-position is checked first only for parity with the
     kidstimer.app script, so both sites report the same position names if
     Umami is ever added here.
@@ -96,8 +105,44 @@
         });
       };
       td = instance;
+      flushSections();
     }).catch(function () { /* SDK unavailable: links still work, no signal */ });
   } catch (e) { /* dynamic import unsupported: same fallback */ }
+
+  // "section-view": sections seen before the SDK is ready wait in this list.
+  var seenSections = [];
+
+  function flushSections() {
+    while (td && seenSections.length) {
+      var id = seenSections.shift();
+      try {
+        td.signal('section-view', {
+          page: pageSlug(),
+          section: id,
+          source: source(),
+          path: location.pathname,
+          referrer: referrerHost() || 'none'
+        }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  try {
+    if (document.body && document.body.hasAttribute('data-td-sections') &&
+        'IntersectionObserver' in window) {
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          sectionObserver.unobserve(entry.target);
+          seenSections.push(entry.target.id);
+        });
+        flushSections();
+      }, { rootMargin: '0px 0px -40% 0px', threshold: 0 });
+      Array.prototype.forEach.call(document.querySelectorAll('main section[id]'), function (el) {
+        sectionObserver.observe(el);
+      });
+    }
+  } catch (e) { /* no section signals: clicks still work */ }
 
   document.addEventListener('click', function (ev) {
     var target = ev.target;
